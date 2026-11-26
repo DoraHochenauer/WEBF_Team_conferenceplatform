@@ -3,3 +3,10 @@
 a {
   color: var(--color-brand-secondary);
 }
+
+
+/* Sichtbarer Tastatur-Fokus für alle Bedienelemente (nur bei Tastatur, nicht bei Mausklick) */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

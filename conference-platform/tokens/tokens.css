@@ -79,6 +79,9 @@ Komponenten verwenden nur semantische oder Komponenten-Tokens, nie Primitive.
     --color-surface-highlight: var(--color-blue-50);
     --color-border: var(--color-gray-200);
 
+     /* Fokus (Tastatur) – Kontrast zu Weiß > 3:1 */
+    --color-focus: var(--color-brand-secondary);
+
     /* Text */
     --color-text: var(--color-gray-900);
     --color-text-muted: var(--color-gray-600);
