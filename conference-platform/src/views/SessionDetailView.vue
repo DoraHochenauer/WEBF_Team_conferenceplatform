@@ -2,7 +2,6 @@
 import { computed } from 'vue'
 import { useConferenceData } from '../composables/useConferenceData'
 import NotFoundView from './NotFoundView.vue'
-import { formatDay } from '../utils/formatDay'
 import BaseBadge from '../components/base/BaseBadge.vue'
 import SaveSessionButton from '../components/features/SaveSessionButton.vue'
 

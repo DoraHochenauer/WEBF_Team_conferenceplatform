@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, type WritableComputedRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useConferenceData } from '../composables/useConferenceData'
 import BaseSelect, { type SelectOption } from '../components/base/BaseSelect.vue'
@@ -22,7 +22,7 @@ const levelOptions: SelectOption[] = [...new Set(sessions.map((session) => sessi
 )
 
 // Filterzustand liegt in der URL 
-function useQueryFilter(key: string, options: SelectOption[]) {
+function useQueryFilter(key: string, options: SelectOption[]): WritableComputedRef<string> {
   return computed({
     get() {
       const value = route.query[key]
@@ -65,7 +65,7 @@ const sessionsByDay = computed(() =>
     .filter((group) => group.sessions.length > 0)
 )
 
-function resetFilters() {
+function resetFilters(): void {
   router.replace({ query: {} })
 }
 </script>
