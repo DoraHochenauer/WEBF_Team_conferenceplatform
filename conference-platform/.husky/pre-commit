@@ -1,0 +1,7 @@
+# Qualitäts-Gate: Commit wird abgebrochen, sobald ESLint oder die Typprüfung einen Fehler meldet
+cd conference-platform
+# Direkt aufrufen statt "npm run ...": Das npm-Startskript braucht bash, das im Git von
+# GitHub Desktop fehlt (dort landet der Aufruf in WSL und scheitert mit Code 127).
+# husky legt node_modules/.bin automatisch in den PATH. Gleiche Befehle wie "lint" und "type-check" in package.json.
+eslint . --max-warnings 0
+vue-tsc --build

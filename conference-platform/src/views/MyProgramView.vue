@@ -2,7 +2,6 @@
 import { useMyProgram } from '../composables/useMyProgram'
 import { computed } from 'vue'
 import SaveSessionButton from '../components/features/SaveSessionButton.vue'
-import { useConferenceData } from '../composables/useConferenceData'
 
 
 const {savedSessions} = useMyProgram()

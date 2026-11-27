@@ -8,7 +8,7 @@ const props = defineProps<{
 
 const { add, remove, isSaved } = useMyProgram()
 
-function toggleSaved() {
+function toggleSaved(): void {
   if (isSaved(props.sessionId)) {
     remove(props.sessionId)
   } else {
