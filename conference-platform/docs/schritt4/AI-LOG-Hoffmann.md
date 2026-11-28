@@ -36,9 +36,9 @@
 |---|---|
 | **Datum** | 26.11.2026 |
 | **Tool** | Claude (Anthropic) |
-| **Prompt** | Fangen wir mit Punkt A an. Ich möchte die Navigation über die Tastatur umsetzten. Wie gehe ich hier am besten vor.  |
+| **Prompt** | Fangen wir mit Punkt A an. Ich möchte die Navigation über die Tastatur umsetzten. Wie gehe ich hier am besten vor. Fass mir das ganze in einem Markdown zusammen.  |
 | **Zweck** | Übersicht für die Umsetzung bekommen.  |
-| **Übernommen** | Die Hinweise und Vorschläge werden als Vorlage genommen. |
+| **Übernommen** | Die Hinweise und Vorschläge werden als Vorlage genommen. Das Markdown dient dazu um leicht auf bestimmte Punkte eingehen zu können und Nachfragen zu stellen. |
 | **Korrigiert/Abgelehnt** | Hing vom Vorschlag ab. |
 | **Prüfmethode** | Codeteile der Anleitung wurden ausprobiert indem sie eingebaut wurden und im Porgramm getestet wurden. Bei Hinweisen wurde nachgesehen, ob das hier wirklich zutrifft. | 
  
@@ -94,12 +94,102 @@
 
 | **Feld** | **Inhalt** |
 |---|---|
-| **Datum** | 27.11.2026 |
+| **Datum** | 28.11.2026 |
 | **Tool** | Claude (Anthropic) |
-| **Prompt** | „…“ |
-| **Zweck** | |
-| **Übernommen** | |
-| **Korrigiert/Abgelehnt** | |
-| **Prüfmethode** | | 
+| **Prompt** | Du schlägst mir vor in src/components/features/SessionCard.vue eine Zeile zu ändern. Ich kann allerdings anhand deiner Angabe nicht erkennen um welche Zeile es geht. Darüberhinaus versteh ich auch nicht was die Änderung hier bewirken/machen soll. Kannst du mir das bitte erklären. |
+| **Zweck** | Herausfinden was genau geändert werden soll und um was es hier geht und warum man das hier macht.  |
+| **Übernommen** | Die Erklärung wurde gelesen und verstanden. Anhand der gegeben Informationen konne ich die Zeile für die Änderungen im Code finden und ensprechend anpassen.  |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. Die Erklärungen machten sinn und der Code hat funktioniert.  |
+| **Prüfmethode** | Die App gestartet und getestet, ob die Funktionen, die mit dem Code abgedeckt werden sollten entsprechend funktionieren. (Es ging hier um, dass erkannt wird welche Links Session-Titel sind) | 
  
  ---
+
+ ### Eintrag 8
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | const NAV_KEYS = ['ArrowDown', 'ArrowUp', 'Home', 'End'] aus deinem Vorschlaf... was ist hiermit Home und End gemeint? |
+| **Zweck** | Verstehen des Codes. |
+| **Übernommen** | Erklärung zur Kenntnis genommen. |
+| **Korrigiert/Abgelehnt** | Home und End wurden am Ende verworfen. Grundsätzlich wäre es nicht verkehrt gewesen, allerdings habe ich mir hier eher was anders vorgestellt. |
+| **Prüfmethode** | Die Antwortet von Claude wurde durchgelesen und verstanden. Nach Eigenem Verständis und Vorstellungen passte allersings paar Teile nicht. | 
+ 
+ ---
+
+ ### Eintrag 9
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | Aber das ist jetzt nur für die oben und unten Pfeiltasten oder? Aber wäre es nicht sinnvoller wenn man mit allen Tasten trotzdem navigieren könnte, das die sessions ja auch so angeordnet sind dass man nach oben und unten und nach links und rechts springen kann?|
+| **Zweck** | Klärung, wie ich mir diese Technologie vorstelle und gerne programmiert hätte, da der vorherige Vorschlag davon abwich. |
+| **Übernommen** | Der davor vorgeschlagene Code wurde geändert. Dieser wurde Großteils übernommen. |
+| **Korrigiert/Abgelehnt** | Abgelehnt wurden hiervon nur Teile die ich nicht verstanden habe bzw. wurden diese dann umgeschrieben. |
+| **Prüfmethode** | Manuell den Code durchgehen und schauen ob man alles versteht, wenn nicht ändern. Code einsetzten und schauen, ob alles auch funktioniert. | 
+ 
+ ---
+
+
+ ### Eintrag 10
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | 
+function position(link: HTMLElement) {
+  return (link.closest('li') ?? link).getBoundingClientRect()
+}
+Was passiert hier genau? Und kann man das einfacher machen? |
+| **Zweck** | Diese Funktion war nicht klar. Daher wurde versucht sie mit einer zusätzlichen Erklärung zu verstehen und gegebenfalls zu vereinfachen.  |
+| **Übernommen** | Die Erklärung wurde gelessen und verstanden. Die Funktion blieb im Code. |
+| **Korrigiert/Abgelehnt** | Bei der Vereinfachung der Funktion wurden Teile, wie ?? link dann auf einmal weggelassen. Das würde aber eine wichtige Funktion streichen. Daher wurden diese Vorschläge verworfen. |
+| **Prüfmethode** | Wenn der Code verstanden wurden, wurde er verwendet. Getestet wurde in dem der Code eingebaut wurde und die App gestartet wurde.  | 
+ 
+ ---
+
+
+
+### Eintrag 11
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Copilot (VS Code) |
+| **Prompt** | Ich wollte einen Tastatur-Navigation bauen. Hier sollte es möglich sein zwischen den Session Karten also den Raster mit den Pfeiltasten zu navigieren. Ich habe dies getestet. Mit Tab hin und her springen ist möglich aber aber die Pfeiltasten reagieren nicht. Mache ich irgenwas falsch oder habe ich beim Code etwas falsch umgesetzt oder vergessen. Schau dir den Code an und sag mir was das Problem ist. Änder noch ncihts ich würde es mir davor gerne seöbst ansehen. |
+| **Zweck** | (Context: Nachdem alles eingebaut war, funktionierte aber das Springen mit den Tasten nicht. Daher Fehlersuche.) Den Copilot über den Code drüberschauen lassen, um den unterlaufenen Fehler schnell zu finden. |
+| **Übernommen** | Die Hinweise wurden durchgesehen und verstanden. |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. |
+| **Prüfmethode** | Wenn es verstanden wurde, wurde es übernommen. | 
+ 
+ ---
+
+### Eintrag 12
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Copilot (VS Code) |
+| **Prompt** | Löse diese Probleme nun im Code bitte. |
+| **Zweck** | Schnelles korrigieren des Codes. |
+| **Übernommen** | Die Korrekturen waren sinnvoll und wurden übernommen. |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. |
+| **Prüfmethode** | Dannach nochmal die Stellen durchgesehen und geschaut ob alles passt. |
+ 
+ 
+ ---
+
+ ### Eintrag 12
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Copilot (VS Code) |
+| **Prompt** |  |
+| **Zweck** |  |
+| **Übernommen** |  |
+| **Korrigiert/Abgelehnt** |  |
+| **Prüfmethode** |  |

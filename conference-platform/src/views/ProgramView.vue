@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, type WritableComputedRef } from 'vue'
+import { computed, ref, type WritableComputedRef } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useConferenceData } from '../composables/useConferenceData'
 import BaseSelect, { type SelectOption } from '../components/base/BaseSelect.vue'
@@ -65,15 +65,26 @@ const sessionsByDay = computed(() =>
     .filter((group) => group.sessions.length > 0)
 )
 
+
+const filterForm = ref<HTMLFormElement | null>(null)
+
 function resetFilters(): void {
   router.replace({ query: {} })
+
+  filterForm.value?.querySelector('select')?.focus()
 }
+
+
+
+
+
+
 </script>
 
 <template>
   <h1>Programm</h1>
 
-  <form class="filter" @submit.prevent>
+  <form ref="filterForm" class="filter" @submit.prevent>
     <BaseSelect v-model="selectedTrack" label="Track" placeholder="Alle Tracks" :options="trackOptions" />
     <BaseSelect v-model="selectedDay" label="Tag" placeholder="Alle Tage" :options="dayOptions" />
     <BaseSelect v-model="selectedLevel" label="Level" placeholder="Alle Level" :options="levelOptions" />
@@ -83,6 +94,8 @@ function resetFilters(): void {
   <p class="count" aria-live="polite">
     {{ filteredSessions.length }} von {{ sessions.length }} Sessions
   </p>
+
+   <p class="hint">Tipp: Mit den Pfeiltasten kannst du dich zwischen den Sessions bewegen.</p>
 
   <section v-for="group in sessionsByDay" :key="group.day" class="day">
     <h2 class="day-heading">{{ formatDay(group.day) }}</h2>
@@ -130,5 +143,11 @@ function resetFilters(): void {
   align-items: flex-start;
   gap: var(--space-small);
   margin-top: var(--space-large);
+}
+
+.hint {
+  margin: var(--space-xsmall) 0 0;
+  font-size: var(--font-size-label);
+  color: var(--color-text-muted);
 }
 </style>
