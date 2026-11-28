@@ -3,7 +3,6 @@
 **Projekt:** `conference-platform` (Vue 3.5 + TypeScript 6, Vite 8, PWA, Node 24, GitHub)
 **Besonderheit:** Das Git-Repository liegt eine Ebene **über** dem Projektordner (`WEBF_Team_conferenceplatform/conference-platform`).
 **Ziel:** ESLint als verbindliches Gate für AI-generierten und handgeschriebenen Code. Lokal blockiert ein Pre-Commit-Hook (husky) jeden Commit, sobald ESLint oder die Typprüfung (`vue-tsc`) einen Fehler meldet.
-**Zeitangaben:** Zeitpunkt, an dem das Ergebnis des jeweiligen Eintrags gespeichert wurde (Dateizeitstempel). Diff-Review und manuelle Tests wurden jeweils im Anschluss durchgeführt.
 
 ---
 
@@ -58,19 +57,16 @@
 | **Prompt** | „Richte in diesem Repo einen Pre-Commit-Hook mit husky (v9) ein, der bei ESLint-Fehlern oder -Warnungen den Commit abbricht. Zusätzlich soll die Typprüfung `npm run type-check` (vue-tsc) laufen. Achtung: Das `.git`-Verzeichnis liegt eine Ebene über dem Ordner mit der `package.json`. Erkläre, wie ein Entwickler das Gate umgehen könnte und wie man das verhindert.“ |
 | **Zweck** | Den Linter vom Hilfsmittel zum Gate machen, das Fehler tatsächlich blockiert und nicht nur anzeigt. |
 | **Übernommen** | husky v9 als devDependency, Script `"lint": "eslint . --max-warnings 0"` (auch Warnungen blockieren) und der Hinweis der KI, dass `git commit --no-verify` den Hook umgeht. |
-| **Korrigiert/Abgelehnt** | **(a)** Die KI verwendete trotz Hinweis den Standardweg `npx husky init` mit `"prepare": "husky"`. Weil `.git` im übergeordneten Ordner liegt, gab husky bei `npm install` nur die Meldung „.git can't be found“ aus – `npm install` lief trotzdem erfolgreich durch, der Hook wurde aber **stillschweigend nicht installiert**. Aufgefallen ist das erst, weil `git config core.hooksPath` leer war. Korrigiert auf `"prepare": "cd .. && husky conference-platform/.husky"` (Vorgehen laut husky-Doku für Unterordner-Projekte). **(b)** `husky init` legt in `.husky/pre-commit` automatisch die Zeile `npm test` an. Unser Projekt hat **kein** `test`-Script – jeder Commit wäre mit „Missing script: test“ gescheitert, also auch korrekte. Ersetzt durch den Lint- und den Typecheck-Befehl (siehe Hook unten). **(c)** Der Hook läuft im Repo-Root, nicht im Projektordner. Ohne `cd conference-platform` als erste Zeile fand npm die `package.json` nicht. **(d)** Die KI schlug zusätzlich lint-staged vor. Abgelehnt: Das Projekt ist klein genug, dass ein Lint-Lauf über alles nur wenige Sekunden dauert, und so werden auch Fehler in nicht geänderten Dateien sichtbar. |
-| **Prüfmethode** | `git config core.hooksPath` liefert `conference-platform/.husky/_` → husky ist korrekt registriert. `cat .husky/pre-commit` enthält `cd conference-platform`, `eslint . --max-warnings 0` und `vue-tsc --build`. Funktionsnachweis siehe Eintrag 5. |
+| **Korrigiert/Abgelehnt** | **(a)** Die KI verwendete trotz Hinweis den Standardweg `npx husky init` mit `"prepare": "husky"`. Weil `.git` im übergeordneten Ordner liegt, gab husky bei `npm install` nur die Meldung „.git can't be found“ aus – `npm install` lief trotzdem erfolgreich durch, der Hook wurde aber **stillschweigend nicht installiert**. Aufgefallen ist das erst, weil `git config core.hooksPath` leer war. Korrigiert auf `"prepare": "cd .. && husky conference-platform/.husky"` (Vorgehen laut husky-Doku für Unterordner-Projekte). **(b)** `husky init` legt in `.husky/pre-commit` automatisch die Zeile `npm test` an. Unser Projekt hat **kein** `test`-Script – jeder Commit wäre mit „Missing script: test“ gescheitert, also auch korrekte. Ersetzt durch `npm run lint` und `npm run type-check`. **(c)** Der Hook läuft im Repo-Root, nicht im Projektordner. Ohne `cd conference-platform` als erste Zeile fand npm die `package.json` nicht. **(d)** Die KI schlug zusätzlich lint-staged vor. Abgelehnt: Das Projekt ist klein genug, dass ein Lint-Lauf über alles nur wenige Sekunden dauert, und so werden auch Fehler in nicht geänderten Dateien sichtbar. |
+| **Prüfmethode** | `git config core.hooksPath` liefert `conference-platform/.husky/_` → husky ist korrekt registriert. `cat .husky/pre-commit` enthält `cd conference-platform`, `npm run lint` und `npm run type-check`. Funktionsnachweis siehe Eintrag 5. |
 
-**Aktueller Hook `conference-platform/.husky/pre-commit`:**
+**Hook `conference-platform/.husky/pre-commit` nach diesem Eintrag** (später geändert, siehe Eintrag 6):
 
 ```sh
 # Qualitäts-Gate: Commit wird abgebrochen, sobald ESLint oder die Typprüfung einen Fehler meldet
 cd conference-platform
-# Direkt aufrufen statt "npm run ...": Das npm-Startskript braucht bash, das im Git von
-# GitHub Desktop fehlt (dort landet der Aufruf in WSL und scheitert mit Code 127).
-# husky legt node_modules/.bin automatisch in den PATH. Gleiche Befehle wie "lint" und "type-check" in package.json.
-eslint . --max-warnings 0
-vue-tsc --build
+npm run lint
+npm run type-check
 ```
 
 ---
@@ -102,6 +98,10 @@ export function sessionLength(session: any) {
 ```
 $ git add conference-platform/src/utils/bad-example.ts
 $ git commit -m "test: bewusst fehlerhafter Commit"
+
+> conference-platform@0.0.0 lint
+> eslint . --max-warnings 0
+
 
 C:\Users\dorish25\Uebung\WEBF_Team_conferenceplatform\conference-platform\src\utils\bad-example.ts
   1:8   error  Missing return type on function              @typescript-eslint/explicit-function-return-type
@@ -141,10 +141,37 @@ $ echo $?
 
 ---
 
+## Eintrag 6 – Hook scheitert beim Commit über GitHub Desktop
+
+| Feld | Inhalt |
+|---|---|
+| **Datum** | 27.11.2026, 16:47 |
+| **Tool** | Claude Code |
+| **Prompt** | „Warum schlägt der Commit fehl? Im Terminal läuft der Pre-Commit-Hook durch, in GitHub Desktop bricht der Commit ‚Linter implementiert‘ mit dieser Meldung ab:“ + Screenshot der Fehlermeldung: `wsl: Failed to translate 'Z:\MinGw\mingw64\bin'`, `/bin/bash: C:/Program Files/nodejs/npm: No such file or directory`, `husky - pre-commit script failed (code 127)` |
+| **Zweck** | Herausfinden, warum der Hook einen Commit mit **fehlerfreiem** Code blockiert – im Terminal (Git Bash) lief derselbe Hook problemlos durch. |
+| **Übernommen** | **Diagnose:** GitHub Desktop verwendet ein eigenes, abgespecktes Git, das zwar `sh`, aber **kein `bash`** enthält. Der Hook rief `npm run lint` auf; `npm` ist unter Windows ein Shell-Skript mit `#!/usr/bin/env bash`. Weil im Git von GitHub Desktop kein bash vorhanden ist, fand `env` als erstes `C:\Users\…\WindowsApps\bash.exe` – das ist **WSL**. WSL kann den Windows-Pfad `C:/Program Files/nodejs/npm` nicht auflösen → „No such file or directory“, Code 127 („Befehl nicht gefunden“). Die `wsl: Failed to translate`-Zeile ist nur eine harmlose Begleitmeldung. **Lösung:** Der Hook ruft `eslint` und `vue-tsc` jetzt direkt auf statt über `npm run`. husky legt `node_modules/.bin` automatisch in den PATH, und die Programme dort brauchen nur `sh` (Hook siehe unten). |
+| **Korrigiert/Abgelehnt** | Nichts abgelehnt. **Bewusst in Kauf genommen:** Die Befehle stehen jetzt doppelt – als Scripts `lint`/`type-check` in der `package.json` (für den manuellen Aufruf) und direkt im Hook. Ein Kommentar im Hook verweist darauf, dass beide gleich bleiben müssen. **Eigene Erkenntnis:** Mein Test in Eintrag 5 lief nur in Git Bash. Dass das Gate in der Git-Umgebung, mit der ich tatsächlich committe, gar nicht funktioniert, habe ich erst beim echten Commit gemerkt. |
+| **Prüfmethode** | **Reproduziert:** `git hook run pre-commit` mit dem Git aus GitHub Desktop (`…\GitHubDesktop\app-3.6.11\resources\app\git\cmd\git.exe`) → derselbe Fehler, Exit-Code 127. Im Ordner dieses Gits gibt es `sh.exe` und `env.exe`, aber kein `bash.exe`. **Nach dem Fix, jeweils mit dem Git von GitHub Desktop und mit Git Bash:** mit der Testdatei aus Eintrag 5 → blockiert, Exit-Code 1, dieselben 5 Fehler; ohne Testdatei → Exit-Code 0. **Runtime-Check:** Der Commit `b143737 Linter implementiert` ging danach über GitHub Desktop durch; der Hook lief dabei mit. |
+
+**Hook `conference-platform/.husky/pre-commit` nach diesem Eintrag:**
+
+```sh
+# Qualitäts-Gate: Commit wird abgebrochen, sobald ESLint oder die Typprüfung einen Fehler meldet
+cd conference-platform
+# Direkt aufrufen statt "npm run ...": Das npm-Startskript braucht bash, das im Git von
+# GitHub Desktop fehlt (dort landet der Aufruf in WSL und scheitert mit Code 127).
+# husky legt node_modules/.bin automatisch in den PATH. Gleiche Befehle wie "lint" und "type-check" in package.json.
+eslint . --max-warnings 0
+vue-tsc --build
+```
+
+---
+
 ## Fazit
 
 - **Gate-Kette:** ESLint (0 Warnungen erlaubt) und `vue-tsc --build` laufen im Pre-Commit-Hook. Ein Commit mit Lint- oder Typfehler ist lokal nicht möglich.
 - **Bekannte Lücke:** Der Hook lässt sich mit `git commit --no-verify` umgehen, und es gibt (noch) **keine CI** im Repository. Der nächste Schritt wäre ein GitHub-Actions-Workflow mit `npm ci`, `npm run lint` und `npm run type-check` plus Branch Protection auf `main` („Require status checks to pass“). Erst dann ist das Gate auch gegen bewusstes Umgehen abgesichert.
 - **Bekannte Lücke 2:** Weil nur `recommended` statt `recommendedTypeChecked` aktiv ist, bleiben 3 nicht behandelte Promises unentdeckt (`ProgramView.vue` Zeilen 34 und 69, `useConferenceData.ts` Zeile 36). Sie sollten behoben und danach der strengere Regelsatz aktiviert werden.
 - **Häufigste KI-Fehler in diesem Task:** Standardrezepte, die nicht zum Projekt passen (`husky init` mit `npm test` und `.git` im falschen Ordner), ein vergessener Build-Ordner in der Ignore-Liste (1222 Fehlmeldungen), zu laute Regelsätze (`flat/recommended`), Aufweichungen des Gates (`warn` statt `error`) und ein zirkulärer Typ (`ReturnType<typeof …>`). Gefunden wurden sie durch Ausführen (`npm run lint`, `vue-tsc`), Nachprüfen (`git config core.hooksPath`), Lesen der Doku und Diff-Review – keiner wäre durch bloßes Durchlesen der KI-Antwort aufgefallen. Besonders tückisch: Der husky-Fehler hat nichts zum Abbruch gebracht, sondern das Gate einfach still ausgeschaltet.
+- **Testumgebung = Arbeitsumgebung:** Das Gate hat im Terminal funktioniert, in GitHub Desktop aber jeden Commit blockiert – auch fehlerfreie (Eintrag 6). Ein Gate muss in der Umgebung getestet werden, in der tatsächlich committet wird, sonst ist der Nachweis nur halb so viel wert.
 - **Lerneffekt:** Auch die Vorhersage der KI zum Testfall war falsch (7 statt 5 Fehler), weil sie die eigene Konfiguration nicht genau kannte. Prompts mit expliziten Verboten („kein `eslint-disable`“, „kein `warn`“) helfen, garantieren aber nichts. Ausführen und Review bleiben notwendig.
