@@ -221,7 +221,7 @@ Was passiert hier genau? Und kann man das einfacher machen? |
 | **Prüfmethode** | Das Tastenkürzel funktionierte. |
 
 
-### Eintrag 12
+### Eintrag 16
 
 | **Feld** | **Inhalt** |
 |---|---|
@@ -234,7 +234,7 @@ Was passiert hier genau? Und kann man das einfacher machen? |
 | **Prüfmethode** |  |
 
 
-### Eintrag 12
+### Eintrag 17
 
 | **Feld** | **Inhalt** |
 |---|---|
