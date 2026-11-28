@@ -14,22 +14,24 @@ const props = defineProps<{
 const { getTrackName, getRoomName, getSpeakersOfSession } = useConferenceData()
 
 const speakers = computed(() => getSpeakersOfSession(props.session))
+
+
+const titleId = computed((): string => `session-title-${props.session.id}`)
+
+
 </script>
 
 <template>
-  <BaseCard :highlight="session.trackId === 'keynote'">
+    <BaseCard :highlight="session.trackId === 'keynote'" :aria-labelledby="titleId">
     <span class="time">
       <template v-if="showDay">{{ formatDay(session.day) }}, </template>
       {{ session.startTime }}–{{ session.endTime }}
     </span>
 
-    <h2>
-      <RouterLink :to="{ name: 'session', params: { id: session.id } }" data-session-link>
-        {{ session.title }}
-      </RouterLink>
-    </h2>
-    <p>
-      {{ getRoomName(session.roomId) }} ·
+        <h2 :id="titleId"><RouterLink :to="{ name: 'session', params: { id: session.id } }" data-session-link>{{ session.title }}</RouterLink></h2>
+        <p>
+      <span class="visually-hidden">Raum: </span>{{ getRoomName(session.roomId) }} ·
+      <span class="visually-hidden">{{ speakers.length === 1 ? 'Speaker' : 'Speakers' }}: </span>
       <!-- jeder Speaker-Name verlinkt auf sein Profil -->
       <template v-for="(speaker, index) in speakers" :key="speaker.id">
         <RouterLink :to="{ name: 'speaker', params: { id: speaker.id } }">{{ speaker.name }}</RouterLink>
@@ -37,9 +39,9 @@ const speakers = computed(() => getSpeakersOfSession(props.session))
       </template>
     </p>
     <div class="badges">
-      <BaseBadge>{{ getTrackName(session.trackId) }}</BaseBadge>
-      <BaseBadge>{{ session.level }}</BaseBadge>
-      <BaseBadge>{{ session.format }}</BaseBadge>
+      <BaseBadge><span class="visually-hidden">Track: </span>{{ getTrackName(session.trackId) }}</BaseBadge>
+      <BaseBadge><span class="visually-hidden">Level: </span>{{ session.level }}</BaseBadge>
+      <BaseBadge><span class="visually-hidden">Format: </span>{{ session.format }}</BaseBadge>
     </div>
   </BaseCard>
 </template>

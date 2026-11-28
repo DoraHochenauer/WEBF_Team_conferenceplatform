@@ -84,7 +84,7 @@ function resetFilters(): void {
 <template>
   <h1>Programm</h1>
 
-  <form ref="filterForm" class="filter" @submit.prevent>
+    <form ref="filterForm" class="filter" role="search" aria-label="Sessions filtern" @submit.prevent>
     <BaseSelect v-model="selectedTrack" label="Track" placeholder="Alle Tracks" :options="trackOptions" />
     <BaseSelect v-model="selectedDay" label="Tag" placeholder="Alle Tage" :options="dayOptions" />
     <BaseSelect v-model="selectedLevel" label="Level" placeholder="Alle Level" :options="levelOptions" />
@@ -97,8 +97,14 @@ function resetFilters(): void {
 
    <p class="hint">Tipp: Mit den Pfeiltasten kannst du dich zwischen den Sessions bewegen.</p>
 
-  <section v-for="group in sessionsByDay" :key="group.day" class="day">
-    <h2 class="day-heading">{{ formatDay(group.day) }}</h2>
+    
+  <section
+    v-for="group in sessionsByDay"
+    :key="group.day"
+    class="day"
+    :aria-labelledby="`day-heading-${group.day}`"
+  >
+    <h2 :id="`day-heading-${group.day}`" class="day-heading">{{ formatDay(group.day) }}</h2>
     <SessionList :sessions="group.sessions" />
   </section>
 

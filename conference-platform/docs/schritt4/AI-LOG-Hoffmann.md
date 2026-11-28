@@ -182,12 +182,64 @@ Was passiert hier genau? Und kann man das einfacher machen? |
  
  ---
 
- ### Eintrag 12
+ ### Eintrag 13
 
 | **Feld** | **Inhalt** |
 |---|---|
 | **Datum** | 28.11.2026 |
-| **Tool** | Copilot (VS Code) |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | Wie aufwendig sind die ARIA-Labels? |
+| **Zweck** | Einschätzung des Umfanges und de Aufwandes.  |
+| **Übernommen** | Informationen verstanden und zu Kenntnis genommen. |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. |
+| **Prüfmethode** | Es wurde nichts geprüft. |
+
+
+ ### Eintrag 14
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | Kannst du mir die Umsetzung für diese die Aria-Labels nochmal zusammenfassen. So quasi wie eine Anleitung. |
+| **Zweck** | Übersicht über die einzelnen Schritte bekommen und Idee wie das ganze zum umsetzen ist. |
+| **Übernommen** | Die Vorschläge für die einzelenen Teile, wo was geänert werden muss wurden übernommen. |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. |
+| **Prüfmethode** | Code hat funktioniert und die Technologie hat auch in der App funktioniert. |
+
+
+### Eintrag 15
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | Wie schalte ich die Windowssprechausgabe ein? |
+| **Zweck** | Schnell die entsprechenden Einstellungen finden. |
+| **Übernommen** | Informationen übernommen. |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. |
+| **Prüfmethode** | Das Tastenkürzel funktionierte. |
+
+
+### Eintrag 12
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** |  |
+| **Zweck** |  |
+| **Übernommen** |  |
+| **Korrigiert/Abgelehnt** |  |
+| **Prüfmethode** |  |
+
+
+### Eintrag 12
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 28.11.2026 |
+| **Tool** | Claude (Anthropic) |
 | **Prompt** |  |
 | **Zweck** |  |
 | **Übernommen** |  |
