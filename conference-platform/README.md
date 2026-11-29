@@ -63,4 +63,18 @@ Die Planung was genau umgesetzt werden soll, werde weiterhin ich selbst manuell 
 ## AI-Reflexion (Doris Hochenauer)
 
 
+i. Was hat dich beim AI-Einsatz am meisten überrascht, und warum?
+
+Hook-Fehler: Der Pre-Commit-Hook lief im Terminal, in GitHub Desktop hat er aber jeden Commit blockiert (Aufruf landete in WSL). AI Standard passte nicht zu meiner Umgebung, und erst mein echter Commit von meinem PC hat es gezeigt.
+
+ii. Welchen AI-Vorschlag hast du bewusst abgelehnt oder stark verändert, und was war der Auslöser?
+
+Abgelehnt: flat/recommended, ersetzt durch flat/essential.
+Der erste Lint-Lauf brachte rund 80 reine Formatierungsmeldungen. Dabei gehen echte Fehler unter.
+
+iii. Wo würdest du AI künftig bewusst nicht einsetzen, und warum nicht?
+
+ADRs und Architektur-Entscheidungen.
+Nachweise und Tests der eigenen Umgebung = die AI kennt meine Umgebung nicht, das hat i gezeigt.
+
 ## Schlussanmerkung AI-Reflexion (Team)
