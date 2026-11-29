@@ -65,7 +65,7 @@ Die Planung was genau umgesetzt werden soll, werde weiterhin ich selbst manuell 
 
 i. Was hat dich beim AI-Einsatz am meisten überrascht, und warum?
 
-Hook-Fehler: Der Pre-Commit-Hook lief im Terminal, in GitHub Desktop hat er aber jeden Commit blockiert (Aufruf landete in WSL). AI Standard passte nicht zu meiner Umgebung, und erst mein echter Commit von meinem PC hat es gezeigt.
+Hook-Fehler: Der Pre-Commit-Hook lief im Terminal, in GitHub Desktop hat er aber jeden Commit blockiert (Aufruf landete in WSL). AI Standard passte nicht zu einer anderen Umgebung, und erst ein Commit von einem anderen PC hat es gezeigt.
 
 ii. Welchen AI-Vorschlag hast du bewusst abgelehnt oder stark verändert, und was war der Auslöser?
 
@@ -78,3 +78,11 @@ ADRs und Architektur-Entscheidungen.
 Nachweise und Tests der eigenen Umgebung = die AI kennt meine Umgebung nicht, das hat i gezeigt.
 
 ## Schlussanmerkung AI-Reflexion (Team)
+
+Wir beide finden, dass in der Planungsphase eine AI Vorschläge geben und beraten kann aber die Entscheidung sollte man selbst treffen. Die AI kennt die Umgebungen und Anforderungen nicht so gut einschätzen wie ein Mensch. 
+
+Auch manuelle Tests sind notwendig weil die Vorschläge teilweise nicht mit der Umgebung oder der eigenen Erwartung zusammen passen.
+
+
+
+
