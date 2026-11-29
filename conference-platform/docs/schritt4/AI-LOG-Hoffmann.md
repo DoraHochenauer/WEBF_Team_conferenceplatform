@@ -1,4 +1,4 @@
-# AI-LOG
+# AI-LOG - Generelles AI-LOG + Umsetzung der Tastatur-Navigation und der ARIA-Label
 
 
 
@@ -218,7 +218,7 @@ Was passiert hier genau? Und kann man das einfacher machen? |
 | **Zweck** | Schnell die entsprechenden Einstellungen finden. |
 | **Übernommen** | Informationen übernommen. |
 | **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. |
-| **Prüfmethode** | Das Tastenkürzel funktionierte. |
+| **Prüfmethode** | Das Tastenkürzel funktionierte. Grundsätzlich war hier die Idee den Code für die Aria-Labels mit der Windowssprachausgabe zu testen. Das hat auch funktioniert, es wurde das tonlich ausgegeben, das ausgegeben werden sollte. |
 
 
 ### Eintrag 16
@@ -227,21 +227,34 @@ Was passiert hier genau? Und kann man das einfacher machen? |
 |---|---|
 | **Datum** | 28.11.2026 |
 | **Tool** | Claude (Anthropic) |
-| **Prompt** |  |
-| **Zweck** |  |
-| **Übernommen** |  |
-| **Korrigiert/Abgelehnt** |  |
-| **Prüfmethode** |  |
+| **Prompt** | Mir sind paar sachen beim Testen aufgfallen: Die Sprachausgabe läuft ist es normal dass die Felder der Sprachausgabe und das Tab feld hier beim Scrollen auseinanderläuft. Weiters lässt sich wenn die Sprachausgabe aktiviert ist nicht mehr zwischen den Überschriften mit den Pfeiltasten hin und her springen. Es werden dann von dem Sprachausgabesystem immer die einzelnen Buchstaben genommen. |
+| **Zweck** | Klären ob das normal ist oder ob es an meinem Code liegt. |
+| **Übernommen** | Die Erklärung der AI hat gezeigt, dass das Problem nicht im Code liegt, sondern dass hier einfach ein Feld vom Programm und eines vom Betriebssystem erzeugt wird. Auch die Pfeiltastenfunktion wird bevor sie das Programm verwenden kann abgefangen und ist hier normal. |
+| **Korrigiert/Abgelehnt** | Der Code ist aus Zeit Gründen fürs erste mal so belassen worden. Es handelt sich hierbei aber um Punkte für die es sich lohnen würde nach einer Lösung zu suchen. |
+| **Prüfmethode** | Die Prüfmethode war die AI selbst, die mein Problem mit den Code abgeglichen hat, um festzustellen, ob hier was schiefgelaufen ist oder alles passt. |
 
 
 ### Eintrag 17
 
 | **Feld** | **Inhalt** |
 |---|---|
-| **Datum** | 28.11.2026 |
+| **Datum** | 29.11.2026 |
 | **Tool** | Claude (Anthropic) |
-| **Prompt** |  |
-| **Zweck** |  |
-| **Übernommen** |  |
-| **Korrigiert/Abgelehnt** |  |
-| **Prüfmethode** |  |
+| **Prompt** | Schau dir das AI-Log von Doris an (AI-LOG-Hochenauer.md). Ich habe bereits drübergelesen. Inhaltlich finde ich es sehr gut. Sie hat die Punkte meiner Meinung nach super beschrieben und man kann diesen auch gut folgen. Siehst du das auch so? In einem Teil wird auf Codezeilen referenziert, kannst du mir sagen, ob diese nach meinen Änderungen noch passen? |
+| **Zweck** | Nochmal eine zweite Meinung bekommen und schauen ob inhaltlich noch alles passt. |
+| **Übernommen** | Die AI hatte eine sehr ähnliche Meinung. Sie sagte allerdings, dass die verwendeten Zeilennummern, auf Grund von meinen Änderungen nicht mehr passen und ausgebessert werden müssen. Diese Information habe Ich weitergegeben. |
+| **Korrigiert/Abgelehnt** | Es wurde nichts abgelehnt. Die Zeilen die sich geändert haben wurden nachgeprüft und korrigiert. |
+| **Prüfmethode** | Manuell den Vorschlag von AI mit dem eigenen Code abgeglichen und dadurch beschlossen welche Änderungen gemacht werden sollten.  |
+
+
+### Eintrag 18
+
+| **Feld** | **Inhalt** |
+|---|---|
+| **Datum** | 29.11.2026 |
+| **Tool** | Claude (Anthropic) |
+| **Prompt** | Wie gehe ich beim Testen von Linter am besten vor. Dieser wurde Doris umgesetzt. Ich teste nur ob dieser bei mir auch funktioniert. Hierbei nutze ich VS Code. Gib mir eine kurze Anleitung wie ich das so einfach wie möglich testen kann. |
+| **Zweck** | Schnelles testen, ob die Funktion auch bei mir funktioniert, was der Sinn der Umsetzung wäre. |
+| **Übernommen** | Die einzelenen Schritte für das Testen durchgegangen und dabei Screenshots gemacht. |
+| **Korrigiert/Abgelehnt** | Es wurde keiner der Schritte abgelehnt da alle sehr logisch scheinten und nachvorllziehbar waren. |
+| **Prüfmethode** | Die Befehle haben funktioniert und die erwarteten Ergebnisse geliefert.  |
